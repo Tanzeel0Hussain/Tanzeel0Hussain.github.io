@@ -182,23 +182,25 @@
   .edu .card p { font-size: .93rem; margin-bottom: 12px; }
   .edu .card p:last-child { margin-bottom: 0; }
   .edu b { color: var(--text); font-weight: 600; }
-  .cert { display: flex; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .cert { display: flex; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
   .cert:first-child { padding-top: 0; }
-  .cert:last-child { border-bottom: 0; padding-bottom: 0; }
-  .cert .card-icon { width: 38px; height: 38px; margin: 0; border-radius: 10px; }
+  .cert:last-of-type { border-bottom: 0; padding-bottom: 0; }
+  .cert .card-icon { width: 38px; height: 38px; margin: 0; border-radius: 10px; flex: none; }
   .cert .card-icon svg { width: 17px; height: 17px; }
   .cert h4 { color: var(--text); font-size: .95rem; font-weight: 600; line-height: 1.35; }
-  .cert span { font-size: .84rem; color: var(--muted); }
-  .certs summary { display: flex; gap: 14px; align-items: center; cursor: pointer; list-style: none; }
-  .certs summary::-webkit-details-marker { display: none; }
-  .certs summary::after { content: "+"; margin-left: auto; font-size: 1.5rem; color: var(--accent); }
-  .certs[open] summary::after { content: "−"; }
-  .certs summary .card-icon { margin: 0; }
-  .certs summary span { font-size: .84rem; color: var(--muted); }
-  .cert-list { margin-top: 18px; border-top: 1px solid var(--line); }
-  .cert-list .cert:first-child { padding-top: 14px; }
-  .cert[href]:hover h4, .cert em { color: var(--accent); }
-  .cert em { margin-left: auto; font-style: normal; font-size: .84rem; font-weight: 600; white-space: nowrap; }
+  .cert i { margin-left: auto; font-style: normal; font-size: 1.4rem; color: var(--muted); }
+  .cert:hover h4, .cert:hover i { color: var(--accent); }
+  .cert-modal { margin: auto; width: min(760px, calc(100% - 24px)); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: 18px; background: #fff; color: var(--text); overflow: auto; box-shadow: 0 30px 80px rgba(2,6,23,.45); }
+  .cert-modal::backdrop { background: rgba(2,6,23,.7); }
+  .cert-close { position: sticky; top: 10px; float: right; margin: 10px 10px -50px 0; z-index: 1; width: 38px; height: 38px; border: 0; border-radius: 50%; background: rgba(15,23,42,.85); color: #fff; font-size: 1.4rem; line-height: 1; cursor: pointer; }
+  .cert-modal img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--line); }
+  .cert-info { padding: 24px; }
+  .cert-info dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 14px 0; font-size: .9rem; }
+  .cert-info dt { color: var(--muted); }
+  .cert-info dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+  .cert-info p, .cert-info ul { font-size: .92rem; margin-bottom: 14px; }
+  .cert-info ul { padding-left: 20px; }
+  body:has(.cert-modal[open]) { overflow: hidden; }
 
   /* Contact */
   .contact-band { background: var(--navy); color: #cbd5e1; border-radius: 24px; padding: 56px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; position: relative; overflow: hidden; }
@@ -558,16 +560,78 @@
         <p><b>Coursework:</b> Operating Systems, Database Systems, Data Communication &amp; Networks, Software-Defined Networking, Artificial Intelligence, Compiler Construction, Software Engineering, Parallel &amp; Distributed Computing.</p>
         <p><b>Final Year Project:</b> Zero Trust Architecture for IoT.</p>
       </div>
-      <details class="card certs reveal" id="certs">
-        <summary><div class="card-icon"><svg><use href="#i-award"/></svg></div><div><h3>Certifications</h3><span>Click to view my certificates</span></div></summary>
-        <div class="cert-list">
-          <a class="cert" data-cert="ethical-hacker" target="_blank" rel="noopener"><div class="card-icon"><svg><use href="#i-award"/></svg></div><div><h4>Ethical Hacker</h4><span>Cisco · Mar 2026</span></div><em hidden>View ↗</em></a>
-          <a class="cert" data-cert="intro-to-cybersecurity" target="_blank" rel="noopener"><div class="card-icon"><svg><use href="#i-award"/></svg></div><div><h4>Introduction to Cybersecurity</h4><span>Cisco · Mar 2026</span></div><em hidden>View ↗</em></a>
-          <a class="cert" data-cert="penetration-testing-web-hacking" target="_blank" rel="noopener"><div class="card-icon"><svg><use href="#i-award"/></svg></div><div><h4>Penetration Testing &amp; Web Hacking</h4><span>Kamyab Freelancer Program · May 2026</span></div><em hidden>View ↗</em></a>
-          <a class="cert" data-cert="kali-linux-essentials" href="https://learning.digitalportal.pk/certificates/8new5wmd9s" target="_blank" rel="noopener"><div class="card-icon"><svg><use href="#i-award"/></svg></div><div><h4>Kali Linux Essentials Training</h4><span>Kamyab Freelancer Program · Jul 2026</span></div><em>View ↗</em></a>
-          <a class="cert" data-cert="master-microsoft-office-suite" href="https://learning.digitalportal.pk/certificates/upo2a5am6s" target="_blank" rel="noopener"><div class="card-icon"><svg><use href="#i-award"/></svg></div><div><h4>Master Microsoft Office Suite</h4><span>Kamyab Freelancer Program · Jun 2026</span></div><em>View ↗</em></a>
-        </div>
-      </details>
+      <div class="card cert-card reveal">
+        <a class="cert" href="certificates/ethical-hacker.jpg" target="_blank" rel="noopener"><div class="card-icon"><svg><use href="#i-award"/></svg></div><h4>Ethical Hacker</h4><i aria-hidden="true">›</i></a>
+        <template>
+          <img src="certificates/ethical-hacker.jpg" alt="Ethical Hacker certificate">
+          <div class="cert-info">
+            <h3 id="cert-title">Ethical Hacker</h3>
+            <dl><dt>Issued by</dt><dd>Cisco Networking Academy</dd><dt>Issue date</dt><dd>March 18, 2026</dd><dt>Awarded to</dt><dd>Tanzeel Hussain</dd><dt>Signed by</dt><dd>Lynn Bloomer, Director, Cisco Networking Academy</dd></dl>
+            <p>Student level credential for completing the Ethical Hacker course. The student was able to proficiently:</p><ul><li>Explain the importance of methodological ethical hacking and penetration testing.</li><li>Create penetration testing preliminary documents.</li><li>Perform information gathering and vulnerability scanning activities.</li><li>Explain how social engineering attacks succeed.</li><li>Explain how to exploit wired and wireless network vulnerabilities.</li><li>Explain how to exploit application-based vulnerabilities.</li><li>Explain how to exploit cloud, mobile, and IoT security vulnerabilities.</li><li>Explain how to perform post-exploitation activities.</li><li>Create a penetration testing report.</li><li>Classify pentesting tools by use case.</li></ul>
+            <a class="card-link" href="https://www.credly.com/badges/bd0428fd-7139-4e66-adeb-fef4245dc6e7" target="_blank" rel="noopener">Verify certificate ↗</a>
+          </div>
+        </template>
+        <a class="cert" href="certificates/introduction-to-cybersecurity.jpg" target="_blank" rel="noopener"><div class="card-icon"><svg><use href="#i-award"/></svg></div><h4>Introduction to Cybersecurity</h4><i aria-hidden="true">›</i></a>
+        <template>
+          <img src="certificates/introduction-to-cybersecurity.jpg" alt="Introduction to Cybersecurity certificate">
+          <div class="cert-info">
+            <h3 id="cert-title">Introduction to Cybersecurity</h3>
+            <dl><dt>Issued by</dt><dd>Cisco Networking Academy</dd><dt>Issue date</dt><dd>March 7, 2026</dd><dt>Awarded to</dt><dd>Tanzeel Hussain</dd><dt>Signed by</dt><dd>Lynn Bloomer, Director, Cisco Networking Academy</dd></dl>
+            <p>Student level credential for completing the Introduction to Cybersecurity course. The student was able to proficiently:</p><ul><li>Explain the basics of being safe online, including what cybersecurity is and its potential impact.</li><li>Explain the most common cyber threats, attacks, and vulnerabilities.</li><li>Explain how to protect oneself while online.</li><li>Explain how organizations can protect their operations against these attacks.</li><li>Access a variety of information and resources to explore the different career options in cybersecurity.</li></ul>
+            <a class="card-link" href="https://www.credly.com/badges/6b0530f8-c5bf-4d58-be5e-253eb0e7f044" target="_blank" rel="noopener">Verify certificate ↗</a>
+          </div>
+        </template>
+        <a class="cert" href="certificates/penetration-testing-web-hacking.jpg" target="_blank" rel="noopener"><div class="card-icon"><svg><use href="#i-award"/></svg></div><h4>Penetration Testing &amp; Web Hacking</h4><i aria-hidden="true">›</i></a>
+        <template>
+          <img src="certificates/penetration-testing-web-hacking.jpg" alt="Penetration Testing &amp; Web Hacking certificate">
+          <div class="cert-info">
+            <h3 id="cert-title">Penetration Testing &amp; Web Hacking</h3>
+            <dl><dt>Issued by</dt><dd>Kamyab Freelancer Program (KFP)</dd><dt>Issue date</dt><dd>May 7, 2026</dd><dt>Certificate ID</dt><dd>ftyfyfzcdc</dd><dt>Awarded to</dt><dd>Tanzeel Hussain</dd><dt>Signed by</dt><dd>Col ® Ali Zulqarnain, Program Director, KFP</dd></dl>
+            <p>Successfully completed all the requirements of Penetration Testing Web Hacking under the Kamyab Freelancer Program (KFP), an initiative supported by the Government of Punjab to empower individuals and foster the growth of freelancers, contributing to the digital economy and enhancing professional skills for global opportunities.</p>
+            <a class="card-link" href="https://learning.digitalportal.pk/certificates/ftyfyfzcdc" target="_blank" rel="noopener">Verify certificate ↗</a>
+          </div>
+        </template>
+        <a class="cert" href="certificates/kali-linux-essentials.jpg" target="_blank" rel="noopener"><div class="card-icon"><svg><use href="#i-award"/></svg></div><h4>Kali Linux Essentials Training</h4><i aria-hidden="true">›</i></a>
+        <template>
+          <img src="certificates/kali-linux-essentials.jpg" alt="Kali Linux Essentials Training certificate">
+          <div class="cert-info">
+            <h3 id="cert-title">Kali Linux Essentials Training</h3>
+            <dl><dt>Issued by</dt><dd>Kamyab Freelancer Program (KFP)</dd><dt>Issue date</dt><dd>July 23, 2026</dd><dt>Certificate ID</dt><dd>8new5wmd9s</dd><dt>Awarded to</dt><dd>Tanzeel Hussain</dd><dt>Signed by</dt><dd>Col ® Ali Zulqarnain, Program Director, KFP</dd></dl>
+            <p>Successfully completed all the requirements of Kali Linux Essentials Training under the Kamyab Freelancer Program (KFP), an initiative supported by the Government of Punjab to empower individuals and foster the growth of freelancers, contributing to the digital economy and enhancing professional skills for global opportunities.</p>
+            <a class="card-link" href="https://learning.digitalportal.pk/certificates/8new5wmd9s" target="_blank" rel="noopener">Verify certificate ↗</a>
+          </div>
+        </template>
+        <a class="cert" href="certificates/master-microsoft-office-suite.jpg" target="_blank" rel="noopener"><div class="card-icon"><svg><use href="#i-award"/></svg></div><h4>Master Microsoft Office Suite</h4><i aria-hidden="true">›</i></a>
+        <template>
+          <img src="certificates/master-microsoft-office-suite.jpg" alt="Master Microsoft Office Suite certificate">
+          <div class="cert-info">
+            <h3 id="cert-title">Master Microsoft Office Suite</h3>
+            <dl><dt>Issued by</dt><dd>Kamyab Freelancer Program (KFP)</dd><dt>Issue date</dt><dd>June 27, 2026</dd><dt>Certificate ID</dt><dd>upo2a5am6s</dd><dt>Awarded to</dt><dd>Tanzeel Hussain</dd><dt>Signed by</dt><dd>Col ® Ali Zulqarnain, Program Director, KFP</dd></dl>
+            <p>Successfully completed all the requirements of Master Microsoft Office Suite under the Kamyab Freelancer Program (KFP), an initiative supported by the Government of Punjab to empower individuals and foster the growth of freelancers, contributing to the digital economy and enhancing professional skills for global opportunities.</p>
+            <a class="card-link" href="https://learning.digitalportal.pk/certificates/upo2a5am6s" target="_blank" rel="noopener">Verify certificate ↗</a>
+          </div>
+        </template>
+        <a class="cert" href="certificates/ms-office-specialist-mastery.jpg" target="_blank" rel="noopener"><div class="card-icon"><svg><use href="#i-award"/></svg></div><h4>MS Office Specialist Mastery</h4><i aria-hidden="true">›</i></a>
+        <template>
+          <img src="certificates/ms-office-specialist-mastery.jpg" alt="MS Office Specialist Mastery certificate">
+          <div class="cert-info">
+            <h3 id="cert-title">MS Office Specialist Mastery</h3>
+            <dl><dt>Issued by</dt><dd>Kamyab Freelancer Program (KFP)</dd><dt>Issue date</dt><dd>June 27, 2026</dd><dt>Certificate ID</dt><dd>m7xhtcmhrx</dd><dt>Awarded to</dt><dd>Tanzeel Hussain</dd><dt>Signed by</dt><dd>Col ® Ali Zulqarnain, Program Director, KFP</dd></dl>
+            <p>Successfully completed all the requirements of MS Office Specialist Mastery under the Kamyab Freelancer Program (KFP), an initiative supported by the Government of Punjab to empower individuals and foster the growth of freelancers, contributing to the digital economy and enhancing professional skills for global opportunities.</p>
+            <a class="card-link" href="https://learning.digitalportal.pk/certificates/m7xhtcmhrx" target="_blank" rel="noopener">Verify certificate ↗</a>
+          </div>
+        </template>
+        <a class="cert" href="certificates/typing-master-exam-preparation.jpg" target="_blank" rel="noopener"><div class="card-icon"><svg><use href="#i-award"/></svg></div><h4>Typing Master Exam Preparation</h4><i aria-hidden="true">›</i></a>
+        <template>
+          <img src="certificates/typing-master-exam-preparation.jpg" alt="Typing Master Exam Preparation certificate">
+          <div class="cert-info">
+            <h3 id="cert-title">Typing Master Exam Preparation</h3>
+            <dl><dt>Issued by</dt><dd>Kamyab Freelancer Program (KFP)</dd><dt>Issue date</dt><dd>June 27, 2026</dd><dt>Certificate ID</dt><dd>zmxiawul1t</dd><dt>Awarded to</dt><dd>Tanzeel Hussain</dd><dt>Signed by</dt><dd>Col ® Ali Zulqarnain, Program Director, KFP</dd></dl>
+            <p>Successfully completed all the requirements of Typing Master Exam Preparation under the Kamyab Freelancer Program (KFP), an initiative supported by the Government of Punjab to empower individuals and foster the growth of freelancers, contributing to the digital economy and enhancing professional skills for global opportunities.</p>
+            <a class="card-link" href="https://learning.digitalportal.pk/certificates/zmxiawul1t" target="_blank" rel="noopener">Verify certificate ↗</a>
+          </div>
+        </template>
+      </div>
     </div>
   </div>
 </section>
@@ -589,6 +653,11 @@
   </div>
 </section>
 
+<dialog class="cert-modal" id="certModal" aria-labelledby="cert-title">
+  <button class="cert-close" type="button" aria-label="Close">×</button>
+  <div></div>
+</dialog>
+
 <footer>
   <div class="wrap">
     <span>© <span id="yr"></span> Tanzeel Hussain · Islamabad, Pakistan</span>
@@ -603,17 +672,17 @@
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), { threshold: .12 }) : null;
-  // Link each certificate to its file in certificates/ (PDF or image), if present
-  document.querySelectorAll('[data-cert]').forEach(async a => {
-    for (const ext of ['pdf', 'jpg', 'png']) {
-      const url = `certificates/${a.dataset.cert}.${ext}`;
-      try {
-        if ((await fetch(url, { method: 'HEAD' })).ok) {
-          a.href = url; a.querySelector('em').hidden = false; return;
-        }
-      } catch (e) { return; }
-    }
-  });
+  // Certificate popup: picture and details of the clicked certificate
+  const modal = document.getElementById('certModal');
+  if (modal.showModal) {
+    document.querySelectorAll('a.cert').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      modal.lastElementChild.replaceChildren(a.nextElementSibling.content.cloneNode(true));
+      modal.showModal(); modal.scrollTop = 0;
+    }));
+    modal.firstElementChild.addEventListener('click', () => modal.close());
+    modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+  }
   document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
 </script>
 </body>

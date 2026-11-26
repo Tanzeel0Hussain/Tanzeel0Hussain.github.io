@@ -189,6 +189,16 @@
   .cert .card-icon svg { width: 17px; height: 17px; }
   .cert h4 { color: var(--text); font-size: .95rem; font-weight: 600; line-height: 1.35; }
   .cert span { font-size: .84rem; color: var(--muted); }
+  .certs summary { display: flex; gap: 14px; align-items: center; cursor: pointer; list-style: none; }
+  .certs summary::-webkit-details-marker { display: none; }
+  .certs summary::after { content: "+"; margin-left: auto; font-size: 1.5rem; color: var(--accent); }
+  .certs[open] summary::after { content: "−"; }
+  .certs summary .card-icon { margin: 0; }
+  .certs summary span { font-size: .84rem; color: var(--muted); }
+  .cert-list { margin-top: 18px; border-top: 1px solid var(--line); }
+  .cert-list .cert:first-child { padding-top: 14px; }
+  .cert[href]:hover h4, .cert em { color: var(--accent); }
+  .cert em { margin-left: auto; font-style: normal; font-size: .84rem; font-weight: 600; white-space: nowrap; }
 
   /* Contact */
   .contact-band { background: var(--navy); color: #cbd5e1; border-radius: 24px; padding: 56px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; position: relative; overflow: hidden; }
@@ -548,13 +558,16 @@
         <p><b>Coursework:</b> Operating Systems, Database Systems, Data Communication &amp; Networks, Software-Defined Networking, Artificial Intelligence, Compiler Construction, Software Engineering, Parallel &amp; Distributed Computing.</p>
         <p><b>Final Year Project:</b> Zero Trust Architecture for IoT.</p>
       </div>
-      <div class="card reveal">
-        <div class="cert"><div class="card-icon"><svg><use href="#i-award"/></svg></div><div><h4>Ethical Hacker</h4><span>Cisco · Mar 2026</span></div></div>
-        <div class="cert"><div class="card-icon"><svg><use href="#i-award"/></svg></div><div><h4>Introduction to Cybersecurity</h4><span>Cisco · Mar 2026</span></div></div>
-        <div class="cert"><div class="card-icon"><svg><use href="#i-award"/></svg></div><div><h4>Penetration Testing &amp; Web Hacking</h4><span>Kamyab Freelancer Program · May 2026</span></div></div>
-        <div class="cert"><div class="card-icon"><svg><use href="#i-award"/></svg></div><div><h4>Kali Linux Essentials</h4><span>Kamyab Freelancer Program · Jul 2026</span></div></div>
-        <div class="cert"><div class="card-icon"><svg><use href="#i-award"/></svg></div><div><h4>MS Office Specialist Mastery</h4><span>eSkills / KFP · Jun 2026</span></div></div>
-      </div>
+      <details class="card certs reveal" id="certs">
+        <summary><div class="card-icon"><svg><use href="#i-award"/></svg></div><div><h3>Certifications</h3><span>Click to view my certificates</span></div></summary>
+        <div class="cert-list">
+          <a class="cert" data-cert="ethical-hacker" target="_blank" rel="noopener"><div class="card-icon"><svg><use href="#i-award"/></svg></div><div><h4>Ethical Hacker</h4><span>Cisco · Mar 2026</span></div><em hidden>View ↗</em></a>
+          <a class="cert" data-cert="intro-to-cybersecurity" target="_blank" rel="noopener"><div class="card-icon"><svg><use href="#i-award"/></svg></div><div><h4>Introduction to Cybersecurity</h4><span>Cisco · Mar 2026</span></div><em hidden>View ↗</em></a>
+          <a class="cert" data-cert="penetration-testing-web-hacking" target="_blank" rel="noopener"><div class="card-icon"><svg><use href="#i-award"/></svg></div><div><h4>Penetration Testing &amp; Web Hacking</h4><span>Kamyab Freelancer Program · May 2026</span></div><em hidden>View ↗</em></a>
+          <a class="cert" data-cert="kali-linux-essentials" href="https://learning.digitalportal.pk/certificates/8new5wmd9s" target="_blank" rel="noopener"><div class="card-icon"><svg><use href="#i-award"/></svg></div><div><h4>Kali Linux Essentials Training</h4><span>Kamyab Freelancer Program · Jul 2026</span></div><em>View ↗</em></a>
+          <a class="cert" data-cert="master-microsoft-office-suite" href="https://learning.digitalportal.pk/certificates/upo2a5am6s" target="_blank" rel="noopener"><div class="card-icon"><svg><use href="#i-award"/></svg></div><div><h4>Master Microsoft Office Suite</h4><span>Kamyab Freelancer Program · Jun 2026</span></div><em>View ↗</em></a>
+        </div>
+      </details>
     </div>
   </div>
 </section>
@@ -590,6 +603,17 @@
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), { threshold: .12 }) : null;
+  // Link each certificate to its file in certificates/ (PDF or image), if present
+  document.querySelectorAll('[data-cert]').forEach(async a => {
+    for (const ext of ['pdf', 'jpg', 'png']) {
+      const url = `certificates/${a.dataset.cert}.${ext}`;
+      try {
+        if ((await fetch(url, { method: 'HEAD' })).ok) {
+          a.href = url; a.querySelector('em').hidden = false; return;
+        }
+      } catch (e) { return; }
+    }
+  });
   document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
 </script>
 </body>
